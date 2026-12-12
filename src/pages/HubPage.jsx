@@ -39,7 +39,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
               v1.0 · abril 2026
             </span>
             <span className="hero-meta-sep" aria-hidden="true">&nbsp;</span>
-            <span className="hero-meta-text mono">LBI · eMAG · WCAG 2.2 · APCA</span>
+            <span className="hero-meta-text mono">LBI · ABNT NBR 17225 · WCAG 2.2 · eMAG</span>
           </div>
 
           <h1 className="hero-title">
@@ -164,7 +164,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
             title="Contraste"
             tag="WCAG 2.2 + APCA + sugestor"
             status={{ label: 'Disponível', kind: 'success' }}
-            desc="Verificador de contraste que combina WCAG 2.x e APCA. Mostra preview de texto real, sugere a cor mais próxima que passa, e explica por que APCA é mais preciso perceptualmente."
+            desc="Verificador de contraste pela WCAG 2.2, com o APCA como comparação experimental. Mostra preview de texto real e sugere a cor mais próxima que passa."
             stats={[
               { k: 'Padrões', v: 'WCAG · APCA' },
               { k: 'Sugestor', v: 'Automático' },
@@ -211,7 +211,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
             <div className="principle-num mono">§ 01</div>
             <h3 className="principle-title">Feito aqui, para aqui.</h3>
             <p className="principle-body">
-              Fundamentado na LBI, no eMAG e em práticas brasileiras. Não é tradução, é conteúdo técnico escrito para quem trabalha no fuso de Brasília.
+              Fundamentado na LBI e na ABNT NBR 17225, a norma brasileira de acessibilidade para a web, com o eMAG como referência para sites de governo. Não é tradução, é conteúdo técnico escrito para quem trabalha no fuso de Brasília.
             </p>
           </div>
           <div className="principle">

@@ -101,9 +101,11 @@ export function ChecklistPage({ setRoute }) {
               <p className="eyebrow">Ferramenta 01</p>
               <h1 className="page-title">Checklist de acessibilidade</h1>
               <p className="lede">
-                {data.length} critérios organizados em {cats.length - 1} categorias, mapeados a cláusulas do
-                WCAG 2.2 e da LBI. Marque o progresso, expanda os detalhes para
-                entender o <em>porquê</em> de cada item, e exporte relatório ao fim.
+                {data.length} critérios organizados em {cats.length - 1} categorias, mapeados a cláusulas da
+                WCAG 2.2 e da LBI. A WCAG 2.2 é a base da ABNT NBR 17225, a norma
+                brasileira de acessibilidade para a web. Marque o progresso, expanda
+                os detalhes para entender o <em>porquê</em> de cada item e exporte o
+                relatório ao fim.
               </p>
             </div>
 
@@ -338,7 +340,7 @@ function ChecklistItem({ item, checked, expanded, onToggle, onExpand }) {
         <div className="check-main">
           <div className="check-meta">
             <span className="check-cat mono">{item.cat}</span>
-            <span className="check-wcag mono">WCAG {item.wcag}</span>
+            <span className="check-wcag mono">{/^\d/.test(item.wcag) ? `WCAG ${item.wcag}` : item.wcag}</span>
             <span className={`check-level mono level-${item.level}`}>{item.level}</span>
           </div>
           <button

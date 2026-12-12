@@ -66,8 +66,8 @@ export const CHECKLIST_DATA = [
     cat: 'Contraste',
     wcag: '1.4.3',
     level: 'AA',
-    title: 'Texto normal com contraste ≥ 4.5:1 (WCAG) ou Lc 75+ (APCA)',
-    detail: 'Corpo de texto, labels, placeholders. APCA é mais preciso perceptualmente, recomendamos Lc 75 para body em light e Lc 60 em dark.',
+    title: 'Texto normal com contraste ≥ 4.5:1',
+    detail: 'Corpo de texto, labels e placeholders precisam de 4.5:1 (3:1 para texto grande). É isso que vale para a WCAG 2.2 e para a NBR 17225. O APCA pode servir como checagem extra de legibilidade, mas não substitui o 4.5:1.',
   },
   {
     cat: 'Contraste',
@@ -428,10 +428,10 @@ export const CHECKLIST_DATA = [
   },
   {
     cat: 'Global',
-    wcag: 'eMAG',
+    wcag: 'NBR 17225',
     level: 'BR',
-    title: 'Conformidade declarada (eMAG ou WCAG)',
-    detail: 'eMAG para governo brasileiro; WCAG 2.2 AA mínimo para privado. Publique relatório público de conformidade e métricas.',
+    title: 'Conformidade declarada (NBR 17225 e WCAG 2.2)',
+    detail: 'Declare com qual referência o site foi avaliado: ABNT NBR 17225 e WCAG 2.2 nível AA. Sites de governo também seguem o eMAG. Publique o relatório de conformidade com data e escopo da avaliação.',
   },
   {
     cat: 'Global',
@@ -484,17 +484,24 @@ export const CHECKLIST_DATA = [
   },
   {
     cat: 'Formulários',
-    wcag: '3.3.9',
+    wcag: '3.3.8',
     level: 'AA',
+    title: 'Login sem teste de memória ou transcrição',
+    detail: 'O login não pode exigir que a pessoa lembre ou copie algo sem ajuda. Permita colar e usar gerenciador de senhas, ou ofereça outra forma de entrar, como link por e-mail ou passkey. Reconhecer objetos em imagem é aceito neste nível.',
+  },
+  {
+    cat: 'Formulários',
+    wcag: '3.3.9',
+    level: 'AAA',
     title: 'Sem CAPTCHA que dependa só de imagem',
-    detail: 'reCAPTCHA v3 (invisível) ou alternativas. Áudio alternativo de baixíssima qualidade não conta. Prefira honeypot ou validação silenciosa.',
+    detail: 'No login, evite pedir que a pessoa reconheça imagens. Prefira honeypot, validação silenciosa ou CAPTCHA invisível. Áudio alternativo de baixa qualidade não resolve.',
   },
   {
     cat: 'Contraste',
     wcag: '1.4.6',
     level: 'AAA',
     title: 'Contraste elevado em material crítico',
-    detail: 'Texto ≥ 7:1 (WCAG) ou Lc 90+ (APCA) em documentos legais, instruções médicas, bulas. Nível AAA vale o esforço.',
+    detail: 'Texto ≥ 7:1 (4.5:1 para texto grande) em documentos legais, instruções médicas e bulas. Nível AAA vale o esforço.',
   },
   {
     cat: 'Teclado',
