@@ -22,7 +22,7 @@ export const LEARNING_DATA = [
     id: 'apca-vs-wcag',
     type: 'article',
     title: 'APCA vs WCAG 2.x Contrast',
-    description: 'Uma análise detalhada comparando o novo algoritmo preditivo de contraste APCA (planejado para a WCAG 3) com a fórmula matemática legada da WCAG 2.x.',
+    description: 'Uma análise detalhada comparando o novo algoritmo preditivo de contraste APCA (proposto para a WCAG 3, mas fora do rascunho atual) com a fórmula matemática legada da WCAG 2.x.',
     url: 'https://git.apca.co/',
     author: 'Myndex / Andrew Somers',
     tags: ['Avançado', 'Design', 'Contraste', 'APCA']
@@ -116,10 +116,10 @@ export const LEARNING_DATA = [
     id: 'tool-guia-wcag',
     type: 'tool',
     title: 'Guia WCAG',
-    description: 'Manual de referência rápida e simplificada sobre os critérios de sucesso e diretrizes da WCAG 2.1 em português, estruturado para facilitar a consulta rápida.',
+    description: 'Referência rápida em português dos critérios da WCAG 2.2. Cada critério mostra os itens relacionados da ABNT NBR 17225, com filtros por área e por potencial de automação.',
     url: 'https://guia-wcag.com',
     author: 'Marcelo Sales',
-    tags: ['WCAG', 'Guia', 'Referência']
+    tags: ['WCAG', 'NBR 17225', 'Referência']
   },
   {
     id: 'tool-vlibras',
@@ -226,8 +226,8 @@ export const LEARNING_DATA = [
     id: 'doc-wcag3-draft',
     type: 'doc',
     title: 'WCAG 3.0 (Working Draft)',
-    description: 'Rascunho da próxima geração das diretrizes de acessibilidade do W3C, com os "outcomes" evoluindo para "requirements". Ainda não substitui a WCAG 2.x, mas indica os rumos futuros dos padrões, com o APCA como peça central dessa evolução.',
-    url: 'https://www.w3.org/WAI/news/2026-03-03/wcag3',
+    description: 'Rascunho da próxima geração das diretrizes de acessibilidade do W3C, com os "outcomes" evoluindo para "requirements". Ainda não substitui a WCAG 2.x e não tem data para ficar pronta. O método de contraste da WCAG 3 ainda não foi definido.',
+    url: 'https://www.w3.org/TR/wcag-3.0/',
     author: 'W3C WAI',
     tags: ['Padrão Oficial', 'Futuro', 'WCAG 3']
   },

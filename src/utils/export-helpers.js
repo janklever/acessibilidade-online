@@ -125,7 +125,7 @@ export function generateHTML(checked, data) {
             <span class="status-badge ${isDone ? 'badge-done' : 'badge-pending'}">
               ${isDone ? '✓ Concluído' : '✗ Pendente'}
             </span>
-            <span class="wcag-badge">WCAG ${item.wcag}</span>
+            <span class="wcag-badge">${/^\d/.test(item.wcag) ? `WCAG ${item.wcag}` : item.wcag}</span>
             <span class="level-badge level-${item.level}">${item.level}</span>
           </div>
           <h3 class="item-title">${titleEscaped}</h3>

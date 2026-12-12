@@ -76,6 +76,7 @@ export function SiteFooter({ setRoute }) {
             <p className="footer-col-title">Referências</p>
             <ul>
               <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">LBI (Lei 13.146/2015) <ArrowOutwardIcon /></a></li>
+              <li><a href="https://www2.camara.leg.br/a-camara/estruturaadm/gestao-na-camara-dos-deputados/responsabilidade-social-e-ambiental/acessibilidade/pdfs/ABNTNBR17225AcessibilidadeDigitalparaWeb.pdf" target="_blank" rel="noopener noreferrer">ABNT NBR 17225 <ArrowOutwardIcon /></a></li>
               <li><a href="https://emag.governoeletronico.gov.br/" target="_blank" rel="noopener noreferrer">eMAG 3.1 <ArrowOutwardIcon /></a></li>
               <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2 <ArrowOutwardIcon /></a></li>
               <li><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">WAI-ARIA APG <ArrowOutwardIcon /></a></li>
