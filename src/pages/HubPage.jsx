@@ -150,7 +150,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
             title="Checklist"
             tag={`${criteriaCount} critérios · WCAG 2.2 + LBI`}
             status={{ label: 'Disponível', kind: 'success' }}
-            desc={`Um checklist auditável organizado em ${categoriesCount} categorias. Filtre por tema, marque o progresso, exporte relatório em PDF ou Markdown. Pensado para ser rodado antes de cada deploy.`}
+            desc={`Um checklist auditável organizado em ${categoriesCount} categorias. Filtre por tema, marque o progresso, exporte o relatório em HTML, Markdown ou JSON. Pensado para ser rodado antes de cada deploy.`}
             stats={[
               { k: 'Critérios', v: String(criteriaCount) },
               { k: 'Categorias', v: String(categoriesCount) },

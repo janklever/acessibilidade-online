@@ -89,7 +89,7 @@ const CONDITIONS = [
     k: 'Motor / Física',
     pct: '1% acima de 60',
     desc: 'Dificuldade de controle estável do mouse devido a tremores involuntários.',
-    info: 'Usuários com Parkinson ou tremores essenciais têm extrema dificuldade em focar e clicar em botões pequenos ou links próximos. Elementos interativos devem ter tamanho mínimo de 44x44px.'
+    info: 'Usuários com Parkinson ou tremores essenciais têm extrema dificuldade em focar e clicar em botões pequenos ou links próximos. Elementos interativos devem ter pelo menos 24x24px (WCAG 2.2, nível AA), e o recomendado é 44x44px (nível AAA).'
   }
 ];
 

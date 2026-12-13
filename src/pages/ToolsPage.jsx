@@ -30,7 +30,7 @@ export function ToolsPage({ setRoute, accent }) {
             title="Checklist"
             tag={`${criteriaCount} critérios · WCAG 2.2 + LBI`}
             status={{ label: 'Disponível', kind: 'success' }}
-            desc={`Um checklist auditável organizado em ${categoriesCount} categorias. Filtre por tema, marque o progresso e exporte o relatório em PDF, Markdown ou JSON.`}
+            desc={`Um checklist auditável organizado em ${categoriesCount} categorias. Filtre por tema, marque o progresso e exporte o relatório em HTML, Markdown ou JSON.`}
             stats={[
               { k: 'Critérios', v: String(criteriaCount) },
               { k: 'Categorias', v: String(categoriesCount) },
