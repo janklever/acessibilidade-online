@@ -220,8 +220,8 @@ export const CHECKLIST_DATA = [
     cat: 'Touch',
     wcag: '2.5.5',
     level: 'AAA',
-    title: 'Alvos de toque de 44\×44px (mínimo) ou 48\×48px (ideal)',
-    detail: 'Inclui padding clicável invisível se necessário. Fundamental para Parkinson, artrite, uso com uma mão no transporte público.',
+    title: 'Alvos de toque de 44\×44px (nível AAA, recomendado)',
+    detail: 'O mínimo do nível AA é 24×24px (critério 2.5.8). Chegar a 44×44px é o nível AAA e facilita o toque para todo mundo. Inclui padding clicável invisível se necessário. Fundamental para Parkinson, artrite, uso com uma mão no transporte público.',
   },
   {
     cat: 'Touch',
