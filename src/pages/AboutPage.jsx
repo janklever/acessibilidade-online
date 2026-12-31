@@ -31,7 +31,7 @@ export function AboutPage({ setRoute }) {
           <article className="sobre-col">
             <h2>O que é</h2>
             <p>
-              Um ecossistema com três ferramentas e uma biblioteca de conteúdo,
+              Um ecossistema com quatro ferramentas e uma biblioteca de conteúdo,
               servido sob um único domínio em subpastas, sem silos, sem subdomínios.
               Tudo ao mesmo tempo em qualquer dispositivo.
             </p>
@@ -80,11 +80,7 @@ export function AboutPage({ setRoute }) {
             </div>
             <div className="stat">
               <div className="stat-value mono">AA</div>
-              <div className="stat-label">Nível mínimo garantido</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value mono">Lc 78</div>
-              <div className="stat-label">APCA do corpo</div>
+              <div className="stat-label">Nível buscado, em revisão</div>
             </div>
             <div className="stat">
               <div className="stat-value mono">100%</div>

@@ -88,10 +88,9 @@ export function SiteFooter({ setRoute }) {
 
       <div className="container footer-bottom">
         <div className="footer-statement">
-          <span className="badge badge-success">
-            <CheckIcon /> Em conformidade com WCAG 2.2 AA
+          <span className="badge">
+            <DotIcon /> Acessibilidade em revisão · NBR 17225 e WCAG 2.2 AA
           </span>
-          <span className="mono footer-lc">Lc 78 · Corpo de texto · APCA</span>
         </div>
         <p className="footer-rights">
           Criado por <a href="https://janklever.com.br" target="_blank" rel="noopener noreferrer">Jan Klever <ArrowOutwardIcon /></a>

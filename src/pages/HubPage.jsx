@@ -182,7 +182,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
             stats={[
               { k: 'Condições', v: '10' },
               { k: 'Teclado', v: '100%' },
-              { k: 'Suportes', v: 'Imagem / URL / Form' },
+              { k: 'Suportes', v: 'Imagem / Form' },
             ]}
             onClick={() => setRoute('ferramentas/simulador')}
             accent={accent}
@@ -196,7 +196,7 @@ export function HubPage({ setRoute, heroVariant = 'azulejo', accent, theme }) {
             stats={[
               { k: 'Validações', v: '9 tipos' },
               { k: 'Custo', v: 'Zero/Browser' },
-              { k: 'Score', v: '0 a 100' },
+              { k: 'Resultado', v: 'Lista' },
             ]}
             onClick={() => setRoute('ferramentas/avaliador')}
             accent={accent}

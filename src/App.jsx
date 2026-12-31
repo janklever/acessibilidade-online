@@ -11,7 +11,9 @@ import { EvaluatorPage } from './pages/EvaluatorPage';
 import { ToolsPage } from './pages/ToolsPage';
 import './styles/main.scss';
 import { CookieConsent } from './components/CookieConsent';
-import { updateCanonicalUrl } from './utils/seo';
+import { updateCanonicalUrl, updatePageTitle } from './utils/seo';
+
+const VLIBRAS_PATH = 'https://vlibras.gov.br/app';
 
 const TWEAK_DEFAULTS = {
   "theme": "auto",
@@ -58,6 +60,7 @@ export default function App() {
 
   React.useEffect(() => {
     updateCanonicalUrl(route);
+    updatePageTitle(route);
   }, [route]);
 
   // Tweaks state
@@ -104,76 +107,50 @@ export default function App() {
     localStorage.setItem('ac.tweaks', JSON.stringify(tweaks));
   }, [tweaks, activeTheme]);
 
-  // VLibras dynamic loading
+  // Tradutor de Libras (VLibras). O widget só é baixado quando a pessoa ativa.
+  const [librasStatus, setLibrasStatus] = React.useState('idle'); // 'idle' | 'loading' | 'ready' | 'error'
+  const openLibrasOnLoad = React.useRef(false);
+
   React.useEffect(() => {
-    // Check if script is already present
+    document.documentElement.setAttribute('data-libras', tweaks.librasActive ? 'on' : 'off');
+
+    if (!tweaks.librasActive) {
+      const app = document.getElementById('vlibras-app-root');
+      if (app) app.dataset.active = 'false';
+      return;
+    }
+
+    if (window.VLibrasWidget?.open) {
+      if (openLibrasOnLoad.current) window.VLibrasWidget.open();
+      return;
+    }
+
     if (document.getElementById('vlibras-script')) return;
 
+    setLibrasStatus('loading');
     const script = document.createElement('script');
     script.id = 'vlibras-script';
-    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.src = `${VLIBRAS_PATH}/vlibras-plugin.js`;
     script.async = true;
     script.onload = () => {
-      if (window.VLibras) {
-        new window.VLibras.Widget('https://vlibras.gov.br/app');
-      }
+      // Do lado esquerdo, para não cobrir o botão de acessibilidade do site
+      new window.VLibras.Widget({ rootPath: VLIBRAS_PATH, position: 'L' });
+      setLibrasStatus('ready');
+      if (openLibrasOnLoad.current) window.VLibrasWidget.open();
+    };
+    script.onerror = () => {
+      script.remove();
+      setLibrasStatus('error');
+      setTweaks(prev => ({ ...prev, librasActive: false }));
     };
     document.body.appendChild(script);
-
-    // Create the required HTML structure for VLibras
-    const vwDiv = document.createElement('div');
-    vwDiv.setAttribute('vw', '');
-    vwDiv.className = 'enabled';
-    vwDiv.style.display = 'none'; // Hide by default
-
-    const vwBtn = document.createElement('div');
-    vwBtn.setAttribute('vw-access-button', '');
-    vwBtn.className = 'active';
-
-    const vwWrapper = document.createElement('div');
-    vwWrapper.setAttribute('vw-plugin-wrapper', '');
-
-    const vwTop = document.createElement('div');
-    vwTop.className = 'vw-plugin-top-wrapper';
-
-    vwWrapper.appendChild(vwTop);
-    vwDiv.appendChild(vwBtn);
-    vwDiv.appendChild(vwWrapper);
-    document.body.appendChild(vwDiv);
-
-    return () => {
-      const scriptNode = document.getElementById('vlibras-script');
-      if (scriptNode) document.body.removeChild(scriptNode);
-      if (vwDiv) document.body.removeChild(vwDiv);
-    };
-  }, []);
-
-  // Sync VLibras widget visibility with our panel state
-  React.useEffect(() => {
-    const vw = document.querySelector('[vw]');
-    if (vw) {
-      if (tweaks.librasActive) {
-        vw.style.display = 'block';
-        // Auto-open avatar on activation if not already open
-        const btn = document.querySelector('[vw-access-button]');
-        const active = document.querySelector('.vw-plugin-wrapper.active');
-        if (btn && !active) {
-          // Add a tiny delay to ensure widget is loaded/rendered before clicking
-          setTimeout(() => {
-            btn.click();
-          }, 300);
-        }
-      } else {
-        vw.style.display = 'none';
-        // Close if open
-        const active = document.querySelector('.vw-plugin-wrapper.active');
-        const btn = document.querySelector('[vw-access-button]');
-        if (btn && active) {
-          btn.click();
-        }
-      }
-    }
   }, [tweaks.librasActive]);
+
+  const toggleLibras = (v) => {
+    openLibrasOnLoad.current = v;
+    if (v) setLibrasStatus(prev => (prev === 'error' ? 'idle' : prev));
+    updateTweak('librasActive', v);
+  };
 
   // Global Keyboard Shortcuts (Alt + 1, Alt + 2, Alt + 3)
   React.useEffect(() => {
@@ -271,8 +248,13 @@ export default function App() {
               options={[['normal', 'Padrão'], ['relaxed', 'Espaçado'], ['double', 'Amplo']]} />
             <TweakRow label="Fonte Dislexia" value={tweaks.dyslexiaFont} onChange={(v) => updateTweak('dyslexiaFont', v)}
               options={[[false, 'Desativada'], [true, 'Ativada']]} />
-            <TweakRow label="Tradutor de Libras" value={tweaks.librasActive} onChange={(v) => updateTweak('librasActive', v)}
+            <TweakRow label="Tradutor de Libras" value={tweaks.librasActive} onChange={toggleLibras}
               options={[[false, 'Desativado'], [true, 'Ativado']]} />
+            <p className="tweak-status" role="status">
+              {librasStatus === 'loading' && 'Carregando o VLibras...'}
+              {librasStatus === 'ready' && tweaks.librasActive && 'O botão do VLibras está no lado esquerdo da tela.'}
+              {librasStatus === 'error' && 'Não foi possível carregar o VLibras agora. Tente de novo em alguns minutos.'}
+            </p>
           </div>
         </aside>
       )}

@@ -1,3 +1,5 @@
+import { getPageTitle } from '../data/page-titles';
+
 const DEFAULT_SITE_URL = 'https://acessibilidade.online';
 
 const CANONICAL_PATHS = {
@@ -20,6 +22,10 @@ function getSiteUrl() {
 export function getCanonicalUrl(route) {
   const path = CANONICAL_PATHS[route] || CANONICAL_PATHS.hub;
   return `${getSiteUrl()}${path === '/' ? '/' : path}`;
+}
+
+export function updatePageTitle(route) {
+  document.title = getPageTitle(CANONICAL_PATHS[route] || CANONICAL_PATHS.hub);
 }
 
 export function updateCanonicalUrl(route) {

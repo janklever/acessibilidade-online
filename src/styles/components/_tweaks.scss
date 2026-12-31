@@ -68,6 +68,14 @@
   &.is-active {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-solid);
   }
+}
+
+.tweak-status {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  &:empty { display: none; }
 }

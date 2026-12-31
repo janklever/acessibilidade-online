@@ -84,6 +84,9 @@ export function PrivacyPage({ setRoute }) {
               <p>
                 Não vendemos ou alugamos dados coletados. As informações agregadas de tráfego são processadas pelo Google (Analytics) e pela Microsoft (Clarity) sob suas respectivas políticas de conformidade com a LGPD e GDPR.
               </p>
+              <p>
+                O tradutor de Libras só é carregado quando você o ativa no painel de acessibilidade. Nesse caso, o VLibras, serviço do governo federal, recebe o texto que você escolher traduzir.
+              </p>
             </section>
 
             <section className="privacidade-section">
@@ -108,7 +111,7 @@ export function PrivacyPage({ setRoute }) {
             </section>
 
             <footer className="privacidade-doc-footer">
-              <p className="mono">Última atualização em 21 de março de 2026.</p>
+              <p className="mono">Última atualização em 31 de dezembro de 2026.</p>
             </footer>
 
           </div>

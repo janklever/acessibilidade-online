@@ -209,13 +209,13 @@
 .check-box {
   width: 22px; height: 22px;
   flex: 0 0 22px;
-  border: 1.5px solid var(--color-border-strong);
+  border: 1.5px solid var(--color-border-control);
   border-radius: var(--radius-sm);
   background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--color-on-solid);
   transition: all var(--duration-instant) var(--ease-out);
   margin-top: 2px;
   cursor: pointer;

@@ -13,9 +13,14 @@
   --color-text-muted: #4A5060;
   --color-text-subtle: #555B6A;
 
-  --color-accent: #0070E0;
-  --color-accent-hover: #0A5FBF;
-  --color-accent-press: #084C99;
+  --color-accent: #0A5FBF;
+  --color-accent-hover: #084C99;
+  --color-accent-press: #063C7A;
+  --color-primary: var(--color-accent);
+  /* Texto e ícones sobre cor cheia (accent, success, error) */
+  --color-on-solid: #FFFFFF;
+  /* Borda de controles (caixas, campos): pelo menos 3:1 com os fundos */
+  --color-border-control: #767C8A;
   --color-accent-alt: #00723F;
   --color-success: #00723F;
   --color-warning: #9C4B00;
@@ -97,6 +102,8 @@
   --color-surface-3: #252B3B;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-control: #7A8194;
+  --color-on-solid: #0D0F12;
   --color-text: #E8EAF0;
   --color-text-muted: #A1A8BA;
   --color-text-subtle: #8C94A6;
@@ -138,7 +145,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-solid);
 }
 
 :focus {
@@ -153,7 +160,7 @@ body {
   top: -100px;
   left: var(--space-4);
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-solid);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
@@ -286,7 +293,7 @@ html[data-dyslexia="true"] {
   top: 50%;
   transform: translateY(-50%);
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-solid);
   border-radius: var(--radius-md) 0 0 var(--radius-md);
   width: 44px;
   height: 48px;
@@ -309,13 +316,10 @@ html[data-dyslexia="true"] {
   }
 }
 
-/* Ajustar posicionamento do VLibras para baixo para não sobrepor o nosso botão de acessibilidade */
-[vw] {
-  top: auto !important;
-  bottom: 20px !important;
-}
-
-[vw] [vw-access-button] {
-  top: auto !important;
-  bottom: 0 !important;
+/* ——— VLibras: some da tela quando a pessoa desativa no painel ——— */
+html[data-libras="off"] {
+  #vlibras-access-wrapper,
+  #vlibras-app-root {
+    display: none !important;
+  }
 }

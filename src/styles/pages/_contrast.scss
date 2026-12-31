@@ -96,12 +96,17 @@
   align-items: center;
   gap: var(--space-2);
   justify-content: space-between;
+  flex-wrap: wrap;
   text-transform: uppercase;
 
-  span {
+  .preview-label {
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
-    opacity: .6;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
   }
 
   .result-badge {
@@ -111,12 +116,10 @@
     padding: 4px 12px;
     border-radius: var(--radius-full);
     font-size: var(--text-sm);
-    font-weight: 900;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(8px);
-    &.is-pass { background: var(--color-success); color: var(--color-bg); border: 2px solid white; [data-theme="light"] & { color: white; } }
-    &.is-warn { background: var(--color-warning); color: var(--color-bg); border: 2px solid white; [data-theme="light"] & { color: white; } }
-    &.is-fail { background: var(--color-error); color: var(--color-bg); border: 2px solid white; [data-theme="light"] & { color: white; } }
+    font-weight: 700;
+    text-transform: none;
+    &.is-pass { background: var(--color-success); color: var(--color-on-solid); border: 2px solid white; }
+    &.is-fail { background: var(--color-error); color: var(--color-on-solid); border: 2px solid white; }
   }
 }
 .preview-sample { margin: 0 0 var(--space-4); font-family: var(--font-body); }
