@@ -74,6 +74,7 @@ export function ContrastPage({ setRoute }) {
                 </svg>
               </button>
               <ColorField label="Cor de fundo" value={bg} onChange={setBg} />
+              <p className="color-field-hint" id="hex-hint">Digite 3 ou 6 dígitos, como #0A5FBF.</p>
             </div>
 
             <div className="size-controls">
@@ -213,7 +214,6 @@ function ColorField({ label, value, onChange }) {
   }, [value, isEditing]);
 
   const isInvalid = parseHex(draft) === null;
-  const hintId = `hex-hint-${label.replace(/\s+/g, '-').toLowerCase()}`;
 
   return (
     <div className="color-field">
@@ -236,12 +236,9 @@ function ColorField({ label, value, onChange }) {
           spellCheck={false}
           autoComplete="off"
           aria-invalid={isInvalid}
-          aria-describedby={isInvalid ? hintId : undefined}
+          aria-describedby="hex-hint"
           aria-label={`${label} em hexadecimal`} />
       </div>
-      {isInvalid && (
-        <p className="color-field-hint" id={hintId}>Use 3 ou 6 dígitos, como #0A5FBF.</p>
-      )}
     </div>
   );
 }
