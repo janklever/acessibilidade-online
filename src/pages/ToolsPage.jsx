@@ -44,7 +44,7 @@ export function ToolsPage({ setRoute, accent }) {
             title="Contraste"
             tag="WCAG 2.2 + APCA + sugestor"
             status={{ label: 'Disponível', kind: 'success' }}
-            desc="Verificador de contraste que combina o cálculo matemático do WCAG 2.x com o modelo de percepção humana do APCA. Inclui sugestor de cor automático."
+            desc="Verificador de contraste pela WCAG 2.2, com o APCA como comparação experimental. Inclui sugestor de cor automático."
             stats={[
               { k: 'Padrões', v: 'WCAG · APCA' },
               { k: 'Sugestor', v: 'Automático' },
@@ -62,7 +62,7 @@ export function ToolsPage({ setRoute, accent }) {
             stats={[
               { k: 'Condições', v: '10' },
               { k: 'Teclado', v: '100%' },
-              { k: 'Suportes', v: 'Imagem / URL / Form' },
+              { k: 'Suportes', v: 'Imagem / Form' },
             ]}
             onClick={() => setRoute('ferramentas/simulador')}
             accent={accent}
@@ -72,11 +72,11 @@ export function ToolsPage({ setRoute, accent }) {
             title="Avaliador"
             tag="Auditor estrutural de acessibilidade"
             status={{ label: 'Disponível', kind: 'success' }}
-            desc="Validador automático de marcação HTML. Analisa elementos de mídia, formulários, botões, títulos estruturais e zoom para dar um relatório e score de acessibilidade."
+            desc="Validador automático de marcação HTML. Analisa elementos de mídia, formulários, botões, títulos estruturais e zoom para listar o que passou e o que pode melhorar."
             stats={[
               { k: 'Validações', v: '9 tipos' },
               { k: 'Custo', v: 'Zero/Browser' },
-              { k: 'Score', v: '0 a 100' },
+              { k: 'Resultado', v: 'Lista' },
             ]}
             onClick={() => setRoute('ferramentas/avaliador')}
             accent={accent}

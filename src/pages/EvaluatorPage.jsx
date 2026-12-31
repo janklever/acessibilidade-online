@@ -19,7 +19,16 @@ export function EvaluatorPage({ setRoute }) {
       const doc = parser.parseFromString(htmlText, 'text/html');
 
       const issues = [];
-      let passedCount = 0;
+      const passed = []; // verificações sem problema
+      const notChecked = []; // verificações que não se aplicam ou não puderam ser feitas
+
+      // A ferramenta lê só o HTML inicial. Quando o corpo chega quase vazio e com
+      // scripts, o conteúdo é montado depois, no navegador, e não dá para avaliá-lo daqui.
+      const bodyClone = doc.body ? doc.body.cloneNode(true) : null;
+      if (bodyClone) bodyClone.querySelectorAll('script, style, noscript, template, svg').forEach(el => el.remove());
+      const visibleText = bodyClone ? bodyClone.textContent.replace(/\s+/g, ' ').trim() : '';
+      const hasContentTags = !!(bodyClone && bodyClone.querySelector('h1, h2, h3, h4, h5, h6, p, img, form, main, article'));
+      const dependsOnJs = doc.querySelector('script') !== null && visibleText.length < 200 && !hasContentTags;
 
       // 1. Language Audit
       const htmlEl = doc.querySelector('html');
@@ -43,7 +52,7 @@ export function EvaluatorPage({ setRoute }) {
           fix: 'Defina o idioma principal no atributo "lang", como lang="pt-BR".'
         });
       } else {
-        passedCount++;
+        passed.push('Idioma da página');
       }
 
       // 2. Title Audit
@@ -59,7 +68,7 @@ export function EvaluatorPage({ setRoute }) {
           fix: 'Adicione uma tag <title> descritiva dentro do <head> do seu documento.'
         });
       } else {
-        passedCount++;
+        passed.push('Título da página');
       }
 
       // 3. Viewport Zoom Audit
@@ -79,8 +88,10 @@ export function EvaluatorPage({ setRoute }) {
             fix: 'Remova "user-scalable=no" e garanta que "maximum-scale" seja pelo menos 2 (ou remova ambos).'
           });
         } else {
-          passedCount++;
+          passed.push('Zoom liberado no celular');
         }
+      } else {
+        notChecked.push('Zoom no celular (sem meta viewport)');
       }
 
       // 4. Images Alt Audit
@@ -110,7 +121,9 @@ export function EvaluatorPage({ setRoute }) {
           items: missingAltImages
         });
       } else if (images.length > 0) {
-        passedCount++;
+        passed.push('Atributo alt nas imagens');
+      } else {
+        notChecked.push('Imagens (nenhuma no HTML)');
       }
 
       if (decorativeImages.length > 0) {
@@ -129,7 +142,9 @@ export function EvaluatorPage({ setRoute }) {
       const headings = Array.from(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'));
       const h1s = headings.filter(h => h.tagName === 'H1');
 
-      if (headings.length === 0) {
+      if (headings.length === 0 && dependsOnJs) {
+        notChecked.push('Títulos (H1 a H6)');
+      } else if (headings.length === 0) {
         issues.push({
           id: 'headings-none',
           severity: 'warning',
@@ -139,7 +154,7 @@ export function EvaluatorPage({ setRoute }) {
           fix: 'Use tags de título (<h1> a <h6>) para organizar as seções do seu conteúdo de forma lógica.'
         });
       } else {
-        passedCount++;
+        passed.push('Presença de títulos (H1 a H6)');
 
         if (h1s.length === 0) {
           issues.push({
@@ -184,7 +199,7 @@ export function EvaluatorPage({ setRoute }) {
             items: skippedHeadings
           });
         } else {
-          passedCount++;
+          passed.push('Ordem dos títulos');
         }
       }
 
@@ -227,7 +242,9 @@ export function EvaluatorPage({ setRoute }) {
           items: unlabeledInputs
         });
       } else if (inputs.length > 0) {
-        passedCount++;
+        passed.push('Rótulos nos campos de formulário');
+      } else {
+        notChecked.push('Campos de formulário (nenhum no HTML)');
       }
 
       // 7. Buttons Content Audit
@@ -263,7 +280,9 @@ export function EvaluatorPage({ setRoute }) {
           items: emptyButtons
         });
       } else if (buttons.length > 0) {
-        passedCount++;
+        passed.push('Texto ou rótulo nos botões');
+      } else {
+        notChecked.push('Botões (nenhum no HTML)');
       }
 
       // 8. Generic Links Audit
@@ -289,13 +308,17 @@ export function EvaluatorPage({ setRoute }) {
           items: badLinks
         });
       } else if (links.length > 0) {
-        passedCount++;
+        passed.push('Textos dos links');
+      } else {
+        notChecked.push('Links (nenhum no HTML)');
       }
 
       // 9. Semantic Landmarks Audit
       const landmarks = ['header', 'nav', 'main', 'footer', 'aside'];
       const foundLandmarks = landmarks.filter(l => doc.querySelector(l) !== null);
-      if (foundLandmarks.length < 2) {
+      if (foundLandmarks.length < 2 && dependsOnJs) {
+        notChecked.push('Marcos semânticos');
+      } else if (foundLandmarks.length < 2) {
         issues.push({
           id: 'semantic-landmarks-missing',
           severity: 'recommendation',
@@ -305,26 +328,21 @@ export function EvaluatorPage({ setRoute }) {
           fix: 'Substitua divs estruturais genéricas pelas tags semânticas correspondentes do HTML5.'
         });
       } else {
-        passedCount++;
+        passed.push('Marcos semânticos (header, nav, main, footer)');
       }
 
-      // Calculate score
-      let score = 100;
       const criticals = issues.filter(i => i.severity === 'critical');
       const warnings = issues.filter(i => i.severity === 'warning');
 
-      score -= (criticals.length * 12);
-      score -= (warnings.length * 6);
-      if (score < 0) score = 0;
-
       setReport({
         source: sourceName,
-        score,
+        dependsOnJs,
         totalIssues: issues.length,
         criticalCount: criticals.length,
         warningCount: warnings.length,
         recommendationCount: issues.filter(i => i.severity === 'recommendation').length,
-        passedChecks: passedCount,
+        passed,
+        notChecked,
         issues
       });
       setIsLoading(false);
@@ -406,7 +424,7 @@ export function EvaluatorPage({ setRoute }) {
           <p className="eyebrow">Ferramenta 04</p>
           <h1 className="page-title">Avaliador de acessibilidade</h1>
           <p className="lede">
-            Analise a estrutura semântica da sua página em segundos. Identifique falhas críticas de navegação, imagens sem descrição e erros de formulários.
+            Analise a estrutura do HTML inicial da sua página em segundos. A ferramenta aponta falhas de navegação, imagens sem descrição e erros de formulários, e mostra o que não conseguiu avaliar.
           </p>
         </div>
       </section>
@@ -440,7 +458,7 @@ export function EvaluatorPage({ setRoute }) {
           {showScope && (
             <div id="eval-scope-table-container" className="scope-content-wrapper">
               <p className="scope-intro">
-                Esta ferramenta realiza uma auditoria estática do código HTML. Abaixo estão listados os critérios que conseguimos analisar de forma automatizada e aqueles que requerem testes manuais ou ferramentas externas de runtime:
+                Esta ferramenta lê o código HTML inicial da página, sem executar JavaScript. Abaixo estão listados os critérios que conseguimos analisar de forma automatizada e aqueles que requerem testes manuais ou ferramentas externas de runtime:
               </p>
               <div className="table-wrapper">
                 <table className="scope-table">
@@ -626,22 +644,13 @@ export function EvaluatorPage({ setRoute }) {
         {report && (
           <div className="eval-report" aria-live="polite">
             <div className="report-summary-card">
-              <div className="summary-score-sec">
-                <div className="score-ring" style={{ '--score': report.score }}>
-                  <div className="score-inner">
-                    <span className="score-val">{report.score}</span>
-                    <span className="score-label">score</span>
-                  </div>
-                </div>
-                <div className="score-explanation">
-                  <h2>Análise concluída</h2>
-                  <p className="source-link mono truncate">{report.source}</p>
-                  <div className="score-badge-row">
-                    <span className={`badge ${report.score >= 90 ? 'badge-success' : report.score >= 50 ? 'badge-warning' : 'badge-danger'}`}>
-                      {report.score >= 90 ? 'Excelente' : report.score >= 50 ? 'Precisa de melhorias' : 'Crítico'}
-                    </span>
-                  </div>
-                </div>
+              <div className="summary-intro">
+                <h2>Análise concluída</h2>
+                <p className="source-link mono truncate">{report.source}</p>
+                <p className="summary-note">
+                  O resultado vale só para o que está na lista abaixo. Contraste, teclado e leitor
+                  de tela pedem teste manual.
+                </p>
               </div>
 
               <div className="summary-stats-grid">
@@ -658,21 +667,50 @@ export function EvaluatorPage({ setRoute }) {
                   <span className="stat-label">Sugestões</span>
                 </div>
                 <div className="stat-box">
-                  <span className="stat-num text-success">{report.passedChecks}</span>
-                  <span className="stat-label">Validados</span>
+                  <span className="stat-num text-success">{report.passed.length}</span>
+                  <span className="stat-label">Sem problema</span>
                 </div>
               </div>
             </div>
 
-            {report.totalIssues === 0 ? (
-              <div className="perfect-score-card">
-                <div className="celebrate-icon">🎉</div>
-                <h3>Nenhuma inconsistência encontrada!</h3>
-                <p>O HTML fornecido passou em todas as nossas verificações estruturais de acessibilidade. Excelente trabalho!</p>
+            {report.dependsOnJs && (
+              <div className="js-warning-card">
+                <h3>Esta página depende de JavaScript</h3>
+                <p>
+                  O HTML inicial chega quase vazio, e o conteúdo só aparece depois que o navegador
+                  executa os scripts. Esta ferramenta não executa scripts, então títulos, imagens,
+                  formulários e links dela não foram avaliados. Para avaliar o conteúdo, abra a página, copie o HTML já
+                  montado pelas ferramentas do desenvolvedor e use a aba “Colar código HTML”.
+                </p>
               </div>
+            )}
+
+            <div className="checks-card">
+              <h3 className="section-title">O que foi verificado</h3>
+              <div className="checks-columns">
+                <div>
+                  <h4>Sem problema encontrado ({report.passed.length})</h4>
+                  {report.passed.length > 0
+                    ? <ul>{report.passed.map(name => <li key={name}>{name}</li>)}</ul>
+                    : <p>Nenhuma verificação passou sem apontamento.</p>}
+                </div>
+                {report.notChecked.length > 0 && (
+                  <div>
+                    <h4>Não avaliado ({report.notChecked.length})</h4>
+                    <ul>{report.notChecked.map(name => <li key={name}>{name}</li>)}</ul>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {report.totalIssues === 0 ? (
+              <p className="no-issues-note">
+                Nenhum problema apareceu nas verificações automáticas. Isso não garante que a página
+                seja acessível: ainda faltam os testes manuais.
+              </p>
             ) : (
               <div className="issues-list-section">
-                <h3 className="section-title">Oportunidades de Melhoria ({report.totalIssues})</h3>
+                <h3 className="section-title">Pontos a corrigir ou conferir ({report.totalIssues})</h3>
 
                 <div className="issues-grid">
                   {report.issues.map((issue) => (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { SiteFooter, CheckIcon, XIcon, DotIcon } from '../components/Footer';
+import { SiteFooter, CheckIcon, XIcon } from '../components/Footer';
 import { APCAtool } from '../utils/apca';
 
 export function ContrastPage({ setRoute }) {
@@ -11,40 +11,35 @@ export function ContrastPage({ setRoute }) {
   const lc = APCAtool.apca(fg, bg);
   const lcAbs = Math.abs(lc);
   const ratio = APCAtool.wcag(fg, bg);
-  const apcaLv = APCAtool.apcaLevel(lc);
-  const wcagLv = APCAtool.wcagLevel(ratio);
-  const bgRgb = APCAtool.hexToRgb(bg);
-  const bgLum = APCAtool.relLuminance(bgRgb);
 
-  // Suggestor — iterate toward a nearest-passing foreground
+  // Texto grande pela WCAG: 24px, ou 18.66px (14pt) em negrito
+  const isLarge = size >= 24 || (size >= 18.66 && weight >= 700);
+  const minRatio = isLarge ? 3 : 4.5;
+  const passes = ratio >= minRatio;
+  const minLabel = isLarge ? '3:1' : '4,5:1';
+  const textKind = isLarge ? 'texto grande' : 'texto normal';
+  const verdict = passes
+    ? `Passa no AA (${textKind})`
+    : `Não passa no AA (${textKind})`;
+
+  // Sugestor: clareia e escurece a cor atual e fica com o menor ajuste que passa
   const suggest = React.useMemo(() => {
-    const target = 75; // APCA Lc target
-    if (lcAbs >= target) return null;
-    const bgRgb = APCAtool.hexToRgb(bg);
-    const bgLum = APCAtool.relLuminance(bgRgb);
-    const goDark = bgLum > 0.4;
-
-    let best = fg;
-    let bestLc = lcAbs;
+    if (passes) return null;
     const startRgb = APCAtool.hexToRgb(fg);
-    for (let step = 0; step <= 100; step += 2) {
-      const factor = step / 100;
-      const targetVal = goDark ? 0 : 255;
-      const rgb = startRgb.map(c => Math.round(c + (targetVal - c) * factor));
-      const hex = APCAtool.rgbToHex(rgb);
-      const l = Math.abs(APCAtool.apca(hex, bg));
-      if (l > bestLc) {
-        bestLc = l;
-        best = hex;
-        if (l >= 75) return { hex, lc: l };
-      }
+    for (let step = 1; step <= 100; step += 1) {
+      const candidates = [0, 255]
+        .map(target => APCAtool.rgbToHex(startRgb.map(c => Math.round(c + (target - c) * (step / 100)))))
+        .map(hex => ({ hex, ratio: APCAtool.wcag(hex, bg) }))
+        .filter(c => c.ratio >= minRatio)
+        .sort((a, b) => b.ratio - a.ratio);
+      if (candidates.length > 0) return candidates[0];
     }
-    return best !== fg ? { hex: best, lc: bestLc } : null;
-  }, [fg, bg, lcAbs]);
+    return null;
+  }, [fg, bg, passes, minRatio]);
 
   const swap = () => { const t = fg; setFg(bg); setBg(t); };
 
-  const passClass = apcaLv.pass === true ? 'is-pass' : apcaLv.pass === 'ui' ? 'is-warn' : 'is-fail';
+  const passClass = passes ? 'is-pass' : 'is-fail';
 
   return (
     <div className="contraste-page" data-screen-label="Contraste">
@@ -60,9 +55,9 @@ export function ContrastPage({ setRoute }) {
           <p className="eyebrow">Ferramenta 02</p>
           <h1 className="page-title">Verificador de contraste</h1>
           <p className="lede">
-            Dois padrões, lado a lado. <strong>WCAG 2.x</strong> calcula a razão matemática de
-            luminância; <strong>APCA</strong> considera peso, tamanho e polaridade. Onde os dois
-            discordam, APCA costuma estar mais perto do que o olho percebe.
+            Quem decide aqui é a <strong>WCAG 2.2</strong>, a mesma conta usada pela
+            ABNT NBR 17225. O <strong>APCA</strong> aparece ao lado como leitura extra: ainda é
+            experimental e pode ajudar a comparar opções que já passam.
           </p>
         </div>
       </section>
@@ -108,13 +103,13 @@ export function ContrastPage({ setRoute }) {
               <div className="suggestion-card">
                 <div className="eyebrow">Sugestão automática</div>
                 <p className="sugg-text">
-                  A combinação atual não atinge Lc 75. A cor mais próxima que passa:
+                  A combinação atual não chega a {minLabel}. Uma cor próxima que passa:
                 </p>
                 <div className="sugg-row">
                   <div className="sugg-swatch" style={{ background: suggest.hex }} aria-hidden="true" />
                   <div className="sugg-info">
                     <div className="mono sugg-hex">{suggest.hex.toUpperCase()}</div>
-                    <div className="sugg-lc mono">Lc {suggest.lc.toFixed(1)}</div>
+                    <div className="sugg-lc mono">{suggest.ratio.toFixed(2)}:1</div>
                   </div>
                   <button className="btn btn-sm btn-primary"
                     onClick={() => setFg(suggest.hex)}>
@@ -129,37 +124,25 @@ export function ContrastPage({ setRoute }) {
           <div className="contraste-result">
             <div className="result-parallel">
               <MetricCard
-                title="APCA"
-                subtitle="Percepção"
-                value={`Lc ${lcAbs.toFixed(1)}`}
-                status={apcaLv.pass}
-                desc={apcaLv.pass === true ? apcaLv.label : apcaLv.pass === 'ui' ? 'Apenas para labels' : 'Abaixo do mínimo'}
+                title="WCAG 2.2"
+                subtitle={`Mínimo de ${minLabel} para ${textKind}`}
+                value={`${ratio.toFixed(2)}:1`}
+                status={passes}
+                desc={verdict}
               />
               <MetricCard
-                title="WCAG 2.2"
-                subtitle="Razão matemática"
-                value={`${ratio.toFixed(2)}:1`}
-                status={ratio >= 4.5 ? true : ratio >= 3 ? 'ui' : false}
-                desc={wcagLv.grade}
+                title="APCA"
+                subtitle="Leitura extra, experimental"
+                value={`Lc ${lcAbs.toFixed(1)}`}
+                desc="Não muda o resultado da WCAG"
               />
             </div>
 
-            {/* <div className={`result-big result-big-${passClass}`} style={{ background: bg, color: fg }}>
-              <div className="result-big-kind">APCA</div>
-              <div className="result-big-value">
-                <span className="mono">Lc {lcAbs.toFixed(1)}</span>
-              </div>
-            </div> */}
-
             <div className="preview-block" style={{ background: bg, color: fg }}>
               <div className="preview-tag">
-                <span className="mono" style={{ color: fg }}>Visualização · {size}px · {weight}</span>
+                <span className="preview-label mono">Visualização · {size}px · {weight}</span>
                 <div className={`result-badge ${passClass}`}>
-                  {apcaLv.pass === true
-                    ? <><CheckIcon /> {apcaLv.label}</>
-                    : apcaLv.pass === 'ui'
-                      ? <><DotIcon /> Apenas para UI ({apcaLv.grade})</>
-                      : <><XIcon /> {apcaLv.label}</>}
+                  {passes ? <CheckIcon /> : <XIcon />} {verdict}
                 </div>
               </div>
               <p className="preview-sample" style={{ fontSize: size, fontWeight: weight, lineHeight: 1.5 }}>
@@ -167,8 +150,8 @@ export function ContrastPage({ setRoute }) {
                 a qual tudo o mais se constrói. Um produto que exclui é, antes
                 de mais nada, um produto mal projetado.
               </p>
-              <p className="preview-small" style={{ fontSize: size * 0.75, fontWeight: weight, opacity: 0.85 }}>
-                — em referência à Lei Brasileira de Inclusão (2015)
+              <p className="preview-small" style={{ fontSize: size * 0.75, fontWeight: weight }}>
+                Em referência à Lei Brasileira de Inclusão (2015)
               </p>
             </div>
 
@@ -179,16 +162,16 @@ export function ContrastPage({ setRoute }) {
                 <thead>
                   <tr>
                     <th scope="col">Uso</th>
-                    <th scope="col">APCA (Lc)</th>
-                    <th scope="col">WCAG</th>
+                    <th scope="col">WCAG 2.2 (AA)</th>
+                    <th scope="col">APCA (extra)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Corpo de texto · modo claro</td><td className="mono">≥ 75</td><td className="mono">≥ 4.5:1</td></tr>
-                  <tr><td>Corpo de texto · modo escuro</td><td className="mono">≥ 60</td><td className="mono">≥ 4.5:1</td></tr>
-                  <tr><td>Títulos (≥ 24px)</td><td className="mono">≥ 60</td><td className="mono">≥ 3:1</td></tr>
-                  <tr><td>Componentes de UI · rótulos</td><td className="mono">≥ 45</td><td className="mono">≥ 3:1</td></tr>
-                  <tr><td>Componentes de UI · decorativo</td><td className="mono">≥ 30</td><td className="mono">—</td></tr>
+                  <tr><td>Corpo de texto · modo claro</td><td className="mono">≥ 4.5:1</td><td className="mono">Lc 75</td></tr>
+                  <tr><td>Corpo de texto · modo escuro</td><td className="mono">≥ 4.5:1</td><td className="mono">Lc 60</td></tr>
+                  <tr><td>Texto grande (≥ 24px, ou ≥ 18.66px em negrito)</td><td className="mono">≥ 3:1</td><td className="mono">Lc 60</td></tr>
+                  <tr><td>Componentes de UI · bordas e ícones</td><td className="mono">≥ 3:1</td><td className="mono">Lc 45</td></tr>
+                  <tr><td>Componentes de UI · decorativo</td><td className="mono">sem mínimo</td><td className="mono">Lc 30</td></tr>
                 </tbody>
               </table>
             </div>
@@ -212,7 +195,26 @@ export function ContrastPage({ setRoute }) {
   );
 }
 
+// Aceita #RGB ou #RRGGBB, com ou sem "#". Devolve null enquanto o código está incompleto.
+function parseHex(text) {
+  const c = text.trim().replace(/^#/, '');
+  if (/^[0-9A-Fa-f]{6}$/.test(c)) return '#' + c.toUpperCase();
+  if (/^[0-9A-Fa-f]{3}$/.test(c)) return '#' + c.split('').map(x => x + x).join('').toUpperCase();
+  return null;
+}
+
 function ColorField({ label, value, onChange }) {
+  // O rascunho guarda o que a pessoa está digitando, mesmo incompleto
+  const [draft, setDraft] = React.useState(value.toUpperCase());
+  const [isEditing, setIsEditing] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!isEditing) setDraft(value.toUpperCase());
+  }, [value, isEditing]);
+
+  const isInvalid = parseHex(draft) === null;
+  const hintId = `hex-hint-${label.replace(/\s+/g, '-').toLowerCase()}`;
+
   return (
     <div className="color-field">
       <label className="color-field-label">{label}</label>
@@ -221,23 +223,33 @@ function ColorField({ label, value, onChange }) {
           <input type="color" value={value} onChange={(e) => onChange(e.target.value)}
             aria-label={label} />
         </span>
-        <input type="text" className="input color-hex mono" value={value.toUpperCase()}
+        <input type="text" className="input color-hex mono" value={draft}
+          onFocus={() => setIsEditing(true)}
+          onBlur={() => setIsEditing(false)}
           onChange={(e) => {
-            const v = e.target.value;
-            if (/^#[0-9A-Fa-f]{6}$/.test(v)) onChange(v);
-            else if (/^#[0-9A-Fa-f]{3}$/.test(v)) {
-              const c = v.slice(1);
-              onChange('#' + c.split('').map(x => x + x).join(''));
-            }
+            const text = e.target.value;
+            setDraft(text);
+            const hex = parseHex(text);
+            if (hex) onChange(hex);
           }}
+          maxLength={7}
+          spellCheck={false}
+          autoComplete="off"
+          aria-invalid={isInvalid}
+          aria-describedby={isInvalid ? hintId : undefined}
           aria-label={`${label} em hexadecimal`} />
       </div>
+      {isInvalid && (
+        <p className="color-field-hint" id={hintId}>Use 3 ou 6 dígitos, como #0A5FBF.</p>
+      )}
     </div>
   );
 }
 
 function MetricCard({ title, subtitle, value, status, desc }) {
-  const cls = status === true ? 'is-pass' : status === 'ui' ? 'is-warn' : 'is-fail';
+  // Sem status, o card só informa: não aprova nem reprova
+  const hasStatus = typeof status === 'boolean';
+  const cls = !hasStatus ? '' : status ? 'is-pass' : 'is-fail';
   return (
     <div className={`metric-card ${cls}`}>
       <div className="metric-head">
@@ -245,9 +257,11 @@ function MetricCard({ title, subtitle, value, status, desc }) {
           <div className="metric-title">{title}</div>
           <div className="metric-sub">{subtitle}</div>
         </div>
-        <div className={`metric-icon ${cls}`}>
-          {status === true ? <CheckIcon /> : status === 'ui' ? <DotIcon /> : <XIcon />}
-        </div>
+        {hasStatus && (
+          <div className={`metric-icon ${cls}`}>
+            {status ? <CheckIcon /> : <XIcon />}
+          </div>
+        )}
       </div>
       <div className="metric-value mono">{value}</div>
       <div className="metric-desc">{desc}</div>

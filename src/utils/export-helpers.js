@@ -41,7 +41,7 @@ export function generateMarkdown(checked, data) {
     minute: '2-digit'
   });
 
-  let md = `# Relatório de conformidade - Acessibilidade Online\n\n`;
+  let md = `# Relatório de progresso - Acessibilidade Online\n\n`;
   md += `*Gerado em: ${dateStr}*\n\n`;
   md += `## 📊 Resumo do Progresso\n\n`;
   md += `- **Total de critérios:** ${data.length}\n`;
@@ -71,7 +71,7 @@ export function generateMarkdown(checked, data) {
     });
   });
 
-  md += `---\n*Relatório gerado por [Acessibilidade Online](http://localhost:3000)*\n`;
+  md += `---\n*Relatório gerado por [Acessibilidade Online](https://acessibilidade.online/)*\n`;
   return md;
 }
 
@@ -371,7 +371,7 @@ export function generateHTML(checked, data) {
 <body>
   <div class="container">
     <header>
-      <h1 class="title">Relatório de conformidade</h1>
+      <h1 class="title">Relatório de progresso</h1>
       <div class="meta">Acessibilidade Online • Gerado em ${dateStr}</div>
       <button class="btn-print" onclick="window.print()">Imprimir</button>
     </header>

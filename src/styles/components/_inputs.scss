@@ -6,7 +6,7 @@
   min-height: 44px;
   padding: var(--space-3) var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-md);
   color: var(--color-text);
   transition: border-color var(--duration-fast) var(--ease-out);
@@ -117,4 +117,10 @@
   gap: 4px;
   flex-wrap: wrap;
   margin-top: var(--space-2);
+}
+
+.color-field-hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-error);
 }

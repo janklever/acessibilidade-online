@@ -134,9 +134,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  &.is-pass { background: var(--color-success); color: #fff; }
-  &.is-warn { background: var(--color-warning); color: #0D0F12; }
-  &.is-fail { background: var(--color-error); color: #fff; }
+  &.is-pass { background: var(--color-success); color: var(--color-on-solid); }
+  &.is-warn { background: var(--color-warning); color: var(--color-on-solid); }
+  &.is-fail { background: var(--color-error); color: var(--color-on-solid); }
 }
 
 .metric-value {

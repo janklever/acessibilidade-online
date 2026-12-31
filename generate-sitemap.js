@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getPageTitle } from './src/data/page-titles.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,6 +38,10 @@ function updateCanonicalHref(html, url) {
   return html.replace(/<\/head>/i, `  ${canonicalTag}\n</head>`);
 }
 
+function updateTitle(html, title) {
+  return html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
+}
+
 function generateRouteHtmlFiles() {
   const distDir = path.join(__dirname, 'dist');
   const indexPath = path.join(distDir, 'index.html');
@@ -44,7 +49,10 @@ function generateRouteHtmlFiles() {
 
   routes.forEach(route => {
     const canonicalUrl = getRouteUrl(route);
-    const routeHtml = updateCanonicalHref(indexHtml, canonicalUrl);
+    const routeHtml = updateTitle(
+      updateCanonicalHref(indexHtml, canonicalUrl),
+      getPageTitle(route)
+    );
 
     if (route === '/') {
       fs.writeFileSync(indexPath, routeHtml, 'utf-8');

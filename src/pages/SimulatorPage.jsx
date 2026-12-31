@@ -455,7 +455,7 @@ export function SimulatorPage({ setRoute }) {
           </aside>
 
           {/* Main Simulator Workspace */}
-          <main className="sim-workspace">
+          <div className="sim-workspace">
             <div className="sim-mode-tabs" role="tablist">
               <button
                 role="tab"
@@ -768,9 +768,9 @@ export function SimulatorPage({ setRoute }) {
             </div>
             <p className="sim-note">
               Esta ferramenta utiliza shaders de cores nativos de processamento gráfico no navegador.
-              Gostaria de sugerir novos modelos de simulação cognitiva ou relatar bugs? <a href="#/contato" onClick={(e) => { e.preventDefault(); setRoute('sobre'); }}>Fale conosco</a>.
+              Gostaria de sugerir novos modelos de simulação cognitiva ou relatar bugs? <a href="https://github.com/janklever/acessibilidade-online/issues" target="_blank" rel="noopener noreferrer">Fale conosco pelo GitHub (abre em nova aba)</a>.
             </p>
-          </main>
+          </div>
         </div>
       </div>
 
