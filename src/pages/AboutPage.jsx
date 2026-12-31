@@ -57,8 +57,11 @@ export function AboutPage({ setRoute }) {
               Projeto de código aberto (licença MIT) com guias e conteúdos sob
               licença CC-BY-SA 4.0. Aceitamos pull requests de critérios,
               traduções (LIBRAS principalmente), casos de uso e correções.
-              Revisão em dupla, sempre com uma pessoa com deficiência no
-              processo.
+            </p>
+            <p>
+              Quer revisar? O convite está aberto a todo mundo, em especial a pessoas com
+              deficiência. Conte o que funcionou e o que falhou nas{' '}
+              <a href="https://github.com/janklever/acessibilidade-online/issues" target="_blank" rel="noopener noreferrer">issues do repositório</a>.
             </p>
             <p>
               <a href="https://github.com/janklever/acessibilidade-online" target="_blank" rel="noopener noreferrer">Repositório</a> · <a href="https://github.com/janklever/acessibilidade-online/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Diretrizes de contribuição</a>
