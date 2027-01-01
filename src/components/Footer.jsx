@@ -93,7 +93,7 @@ export function SiteFooter({ setRoute }) {
           </span>
         </div>
         <p className="footer-rights">
-          Criado por <a href="https://janklever.com.br" target="_blank" rel="noopener noreferrer">Jan Klever <ArrowOutwardIcon /></a>
+          Criado por <a href="https://janklever.work" target="_blank" rel="noopener noreferrer">Jan Klever <ArrowOutwardIcon /></a>
         </p>
       </div>
     </footer>
