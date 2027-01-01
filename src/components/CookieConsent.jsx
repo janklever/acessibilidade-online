@@ -1,5 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+// Cookies criados pelo Google Analytics (_ga, _ga_*) e pelo Microsoft Clarity (_clck, _clsk)
+function clearAnalyticsCookies() {
+  const host = window.location.hostname;
+  document.cookie.split(';').forEach((cookie) => {
+    const name = cookie.split('=')[0].trim();
+    if (!/^(_ga|_clck$|_clsk$)/.test(name)) return;
+    ['', `; domain=${host}`, `; domain=.${host}`].forEach((domain) => {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    });
+  });
+}
+
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -70,6 +82,18 @@ export function CookieConsent() {
         consent_analytics: updatedConsent.analytics,
         consent_marketing: updatedConsent.marketing
       });
+    }
+
+    if (updatedConsent.analytics) {
+      // Só agora o GTM (Google Analytics e Microsoft Clarity) é baixado
+      window.loadAnalytics?.();
+    } else {
+      clearAnalyticsCookies();
+      if (window.analyticsLoaded) {
+        // Aceite retirado: recarregar é o que interrompe as tags já em execução
+        window.location.reload();
+        return;
+      }
     }
 
     setIsVisible(false);

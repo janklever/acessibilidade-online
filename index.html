@@ -20,19 +20,29 @@
       'ad_storage': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'ad_user_data': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'ad_personalization': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
-      'personalization_storage': (savedConsent && savedConsent.personalization) ? 'granted' : 'denied',
+      'personalization_storage': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'functionality_storage': 'granted', // Essencial para temas e preferências da aplicação
       'security_storage': 'granted' // Essencial
     });
   </script>
   <!-- End Google Consent Mode v2 -->
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','%VITE_GTM_ID%');</script>
+  <!-- Google Tag Manager: só é baixado depois do aceite dos cookies analíticos.
+       Sem aceite, nada é enviado ao Google Analytics nem ao Microsoft Clarity. -->
+  <script>
+    window.loadAnalytics = function () {
+      if (window.analyticsLoaded) return;
+      window.analyticsLoaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=%VITE_GTM_ID%';
+      document.head.appendChild(script);
+    };
+
+    // Quem já aceitou em outra visita
+    if (savedConsent && savedConsent.analytics) window.loadAnalytics();
+  </script>
   <!-- End Google Tag Manager -->
 
   <title>Acessibilidade Online · Hub brasileiro de acessibilidade digital</title>
@@ -52,11 +62,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%VITE_GTM_ID%"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
