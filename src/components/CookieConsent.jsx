@@ -12,6 +12,14 @@ function clearAnalyticsCookies() {
   });
 }
 
+function readSavedConsent() {
+  try {
+    return JSON.parse(localStorage.getItem('ac.cookie_consent'));
+  } catch {
+    return null;
+  }
+}
+
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -61,6 +69,7 @@ export function CookieConsent() {
   }, []);
 
   const saveConsent = (updatedConsent) => {
+    const hadAnalytics = readSavedConsent()?.analytics === true;
     localStorage.setItem('ac.cookie_consent', JSON.stringify(updatedConsent));
     setConsent(updatedConsent);
 
@@ -84,16 +93,11 @@ export function CookieConsent() {
       });
     }
 
-    if (updatedConsent.analytics) {
-      // Só agora o GTM (Google Analytics e Microsoft Clarity) é baixado
-      window.loadAnalytics?.();
-    } else {
+    if (hadAnalytics && !updatedConsent.analytics) {
       clearAnalyticsCookies();
-      if (window.analyticsLoaded) {
-        // Aceite retirado: recarregar é o que interrompe as tags já em execução
-        window.location.reload();
-        return;
-      }
+      // O site não recarrega entre páginas: sem isto, as tags já em execução continuariam ativas
+      window.location.reload();
+      return;
     }
 
     setIsVisible(false);

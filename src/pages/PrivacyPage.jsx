@@ -68,7 +68,10 @@ export function PrivacyPage({ setRoute }) {
 
               <h3>3.3. Como Gerenciar e Desativar Cookies</h3>
               <p>
-                O Google Analytics e o Microsoft Clarity só são carregados depois que você aceita os cookies analíticos. Antes disso, ou se você recusar, nenhum dado é enviado a essas ferramentas.
+                Enquanto você não aceitar os cookies analíticos, ou se recusar, o Google Analytics e o Microsoft Clarity ficam em modo de consentimento negado e não gravam cookies no seu navegador. Recusar não muda nada no uso do site.
+              </p>
+              <p>
+                O site usa o Google Tag Manager para gerenciar essas ferramentas. Ele é carregado em todas as visitas e recebe a sua escolha pelo modo de consentimento do Google (Consent Mode v2).
               </p>
               <p>
                 Você pode mudar de ideia quando quiser no botão "Cookies", no rodapé do site. Ao retirar o aceite, a página é recarregada e a coleta para. Também é possível excluir os cookies nas configurações de privacidade do seu navegador (como Chrome, Firefox, Safari ou Edge).
