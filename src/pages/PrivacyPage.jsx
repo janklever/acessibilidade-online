@@ -11,10 +11,10 @@ export function PrivacyPage({ setRoute }) {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Privacidade</span>
           </nav>
-          <p className="eyebrow">Políticas · v1.0</p>
+          <p className="eyebrow">Políticas · v1.1</p>
           <h1 className="page-title">Política de Privacidade</h1>
           <p className="lede">
-            Este documento descreve como coletamos, usamos, armazenamos e protegemos as informações geradas por seu acesso e uso de nosso site. Ao navegar ou interagir com nossas páginas, você concorda com as práticas descritas nesta Política de Privacidade.
+            Este documento descreve como coletamos, usamos, armazenamos e protegemos as informações geradas por seu acesso e uso de nosso site. Navegar pelo site não significa aceitar a coleta de dados analíticos: ela só acontece se você permitir no aviso de cookies.
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export function PrivacyPage({ setRoute }) {
               <h2>2. Informações Coletadas</h2>
               <h3>2.1. Dados de Navegação (não identificáveis)</h3>
               <p>
-                Utilizamos ferramentas para entender o comportamento geral no site e melhorar a usabilidade para toda a comunidade desenvolvedora:
+                Se você aceitar os cookies analíticos, utilizamos ferramentas para entender o comportamento geral no site e melhorar a usabilidade para toda a comunidade desenvolvedora:
               </p>
               <ul>
                 <li>
@@ -56,19 +56,25 @@ export function PrivacyPage({ setRoute }) {
               <h3>3.2. Tipos de Cookies Utilizados</h3>
               <ul>
                 <li>
-                  <strong>Cookies Estritamente Necessários:</strong> Essenciais para fazer o site funcionar (por exemplo, salvar suas preferências de acessibilidade e temas).
+                  <strong>Essenciais e Preferências:</strong> Guardam o tema, os ajustes de acessibilidade, o progresso do checklist e a sua escolha sobre cookies. Não são cookies: ficam no armazenamento local do seu navegador (<span lang="en">localStorage</span>), não são enviados para nós e permanecem até você limpar os dados do site.
                 </li>
                 <li>
-                  <strong>Cookies Analíticos e de Desempenho (Google Analytics e Microsoft Clarity):</strong> Coletam dados anônimos sobre como as pessoas usam as páginas, permitindo encontrar erros de código ou de layout.
+                  <strong>Analíticos e Desempenho (Google Analytics e Microsoft Clarity):</strong> Só são usados se você aceitar. Coletam dados sobre como as pessoas usam as páginas, permitindo encontrar erros de código ou de layout.
                 </li>
                 <li>
-                  <strong>Cookies de Funcionalidade:</strong> Salvam preferências como o tema claro/escuro ou configurações customizadas por até 1 ano.
+                  <strong>Personalização e Marketing:</strong> Categoria opcional do aviso de cookies, reservada para recursos futuros. Hoje não usamos nenhuma ferramenta de marketing. Se isso mudar, esta política será atualizada.
                 </li>
               </ul>
 
               <h3>3.3. Como Gerenciar e Desativar Cookies</h3>
               <p>
-                Você pode desativar ou excluir os cookies diretamente nas configurações de privacidade do seu navegador (como Chrome, Firefox, Safari ou Edge). Além disso, cookies analíticos de terceiros só começam a registrar a sessão após o seu consentimento explícito no site (Google Consent Mode v2).
+                Enquanto você não aceitar os cookies analíticos, ou se recusar, o Google Analytics e o Microsoft Clarity ficam em modo de consentimento negado e não gravam cookies no seu navegador. Recusar não muda nada no uso do site.
+              </p>
+              <p>
+                O site usa o Google Tag Manager para gerenciar essas ferramentas. Ele é carregado em todas as visitas e recebe a sua escolha pelo modo de consentimento do Google (Consent Mode v2).
+              </p>
+              <p>
+                Você pode mudar de ideia quando quiser no botão "Cookies", no rodapé do site. Ao retirar o aceite, a página é recarregada e a coleta para. Também é possível excluir os cookies nas configurações de privacidade do seu navegador (como Chrome, Firefox, Safari ou Edge).
               </p>
             </section>
 
@@ -85,6 +91,9 @@ export function PrivacyPage({ setRoute }) {
                 Não vendemos ou alugamos dados coletados. As informações agregadas de tráfego são processadas pelo Google (Analytics) e pela Microsoft (Clarity) sob suas respectivas políticas de conformidade com a LGPD e GDPR.
               </p>
               <p>
+                As fontes do site (Google Fonts) e o Google Tag Manager são carregados em todas as visitas, antes de qualquer escolha sobre cookies. Para entregá-los, o Google recebe dados técnicos da conexão, como o endereço IP e o navegador.
+              </p>
+              <p>
                 O tradutor de Libras só é carregado quando você o ativa no painel de acessibilidade. Nesse caso, o VLibras, serviço do governo federal, recebe o texto que você escolher traduzir.
               </p>
             </section>
@@ -92,7 +101,7 @@ export function PrivacyPage({ setRoute }) {
             <section className="privacidade-section">
               <h2>6. Armazenamento e Segurança</h2>
               <p>
-                Toda a comunicação do nosso site é criptografada via protocolo TLS/SSL (HTTPS). Os dados estatísticos do Google Analytics são retidos por até 26 meses e as gravações de sessões do Microsoft Clarity são mantidas por até 12 meses.
+                Toda a comunicação do nosso site é criptografada via protocolo TLS/SSL (HTTPS). No Google Analytics, os dados de usuários e eventos são retidos por até 14 meses, e os relatórios agregados podem ser mantidos por mais tempo. No Microsoft Clarity, as gravações de sessões são mantidas por 30 dias, ou por até 9 meses quando marcadas como favoritas ou etiquetadas, e os mapas de calor, por até 9 meses.
               </p>
             </section>
 
@@ -111,7 +120,7 @@ export function PrivacyPage({ setRoute }) {
             </section>
 
             <footer className="privacidade-doc-footer">
-              <p className="mono">Última atualização em 31 de dezembro de 2026.</p>
+              <p className="mono">Última atualização em 1º de janeiro de 2027.</p>
             </footer>
 
           </div>

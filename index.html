@@ -20,14 +20,15 @@
       'ad_storage': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'ad_user_data': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'ad_personalization': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
-      'personalization_storage': (savedConsent && savedConsent.personalization) ? 'granted' : 'denied',
+      'personalization_storage': (savedConsent && savedConsent.marketing) ? 'granted' : 'denied',
       'functionality_storage': 'granted', // Essencial para temas e preferências da aplicação
       'security_storage': 'granted' // Essencial
     });
   </script>
   <!-- End Google Consent Mode v2 -->
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager: carrega em toda visita, como no DSGN.tips.
+       Google Analytics e Microsoft Clarity dependem do aceite (Consent Mode e evento cookie_consent_updated). -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

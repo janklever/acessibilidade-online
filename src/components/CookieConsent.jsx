@@ -1,5 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+// Cookies criados pelo Google Analytics (_ga, _ga_*) e pelo Microsoft Clarity (_clck, _clsk)
+function clearAnalyticsCookies() {
+  const host = window.location.hostname;
+  document.cookie.split(';').forEach((cookie) => {
+    const name = cookie.split('=')[0].trim();
+    if (!/^(_ga|_clck$|_clsk$)/.test(name)) return;
+    ['', `; domain=${host}`, `; domain=.${host}`].forEach((domain) => {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    });
+  });
+}
+
+function readSavedConsent() {
+  try {
+    return JSON.parse(localStorage.getItem('ac.cookie_consent'));
+  } catch {
+    return null;
+  }
+}
+
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -49,6 +69,7 @@ export function CookieConsent() {
   }, []);
 
   const saveConsent = (updatedConsent) => {
+    const hadAnalytics = readSavedConsent()?.analytics === true;
     localStorage.setItem('ac.cookie_consent', JSON.stringify(updatedConsent));
     setConsent(updatedConsent);
 
@@ -67,9 +88,16 @@ export function CookieConsent() {
     if (window.dataLayer) {
       window.dataLayer.push({
         event: 'cookie_consent_updated',
-        consent_analytics: updatedConsent.analytics,
-        consent_marketing: updatedConsent.marketing
+        consent_analytics: updatedConsent.analytics ? 'granted' : 'denied',
+        consent_marketing: updatedConsent.marketing ? 'granted' : 'denied'
       });
+    }
+
+    if (hadAnalytics && !updatedConsent.analytics) {
+      clearAnalyticsCookies();
+      // O site não recarrega entre páginas: sem isto, as tags já em execução continuariam ativas
+      window.location.reload();
+      return;
     }
 
     setIsVisible(false);

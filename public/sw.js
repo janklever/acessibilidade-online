@@ -1,4 +1,4 @@
-const CACHE_NAME = 'a11y-online-cache-v1';
+const CACHE_NAME = 'a11y-online-cache-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
