@@ -1,5 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+// A escolha vale por 12 meses; depois disso, o aviso pergunta de novo (mesma regra em index.html)
+const CONSENT_MAX_AGE = 365 * 864e5;
+
+function readConsent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('ac.cookie_consent'));
+    if (saved && Date.now() - saved.at < CONSENT_MAX_AGE) return saved;
+  } catch (e) {}
+  return null;
+}
+
 // Cookies criados pelo Google Analytics (_ga, _ga_*) e pelo Microsoft Clarity (_clck, _clsk)
 function clearAnalyticsCookies() {
   const host = window.location.hostname;
@@ -28,16 +39,11 @@ export function CookieConsent() {
 
   // Checar consentimento salvo
   useEffect(() => {
-    const saved = localStorage.getItem('ac.cookie_consent');
-    if (!saved) {
-      setIsVisible(true);
+    const saved = readConsent();
+    if (saved) {
+      setConsent({ analytics: !!saved.analytics, marketing: !!saved.marketing });
     } else {
-      try {
-        const parsed = JSON.parse(saved);
-        setConsent(parsed);
-      } catch (e) {
-        setIsVisible(true);
-      }
+      setIsVisible(true);
     }
 
     // Registrar função global para reabertura a partir de outros componentes (como o Footer)
@@ -61,7 +67,8 @@ export function CookieConsent() {
   }, []);
 
   const saveConsent = (updatedConsent) => {
-    localStorage.setItem('ac.cookie_consent', JSON.stringify(updatedConsent));
+    const previous = readConsent();
+    localStorage.setItem('ac.cookie_consent', JSON.stringify({ ...updatedConsent, at: Date.now() }));
     setConsent(updatedConsent);
 
     // Atualizar Google Consent Mode v2
@@ -75,25 +82,20 @@ export function CookieConsent() {
       });
     }
 
-    // Enviar evento customizado ao dataLayer para ativação de outras tags no GTM
+    // Evento que dispara as tags do Google Analytics e do Microsoft Clarity no GTM logo após o aceite
     if (window.dataLayer) {
       window.dataLayer.push({
-        event: 'cookie_consent_updated',
-        consent_analytics: updatedConsent.analytics,
-        consent_marketing: updatedConsent.marketing
+        event: 'cookie_consent_update',
+        analytics_storage: updatedConsent.analytics ? 'granted' : 'denied'
       });
     }
 
-    if (updatedConsent.analytics) {
-      // Só agora o GTM (Google Analytics e Microsoft Clarity) é baixado
-      window.loadAnalytics?.();
-    } else {
+    if (previous?.analytics && !updatedConsent.analytics) {
+      // Aceite retirado: o site não recarrega ao trocar de página, então é
+      // preciso recarregar aqui para interromper as tags já em execução
       clearAnalyticsCookies();
-      if (window.analyticsLoaded) {
-        // Aceite retirado: recarregar é o que interrompe as tags já em execução
-        window.location.reload();
-        return;
-      }
+      window.location.reload();
+      return;
     }
 
     setIsVisible(false);

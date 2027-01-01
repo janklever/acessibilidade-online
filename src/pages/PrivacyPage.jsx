@@ -68,10 +68,10 @@ export function PrivacyPage({ setRoute }) {
 
               <h3>3.3. Como Gerenciar e Desativar Cookies</h3>
               <p>
-                O Google Analytics e o Microsoft Clarity só são carregados depois que você aceita os cookies analíticos. Antes disso, ou se você recusar, nenhum dado é enviado a essas ferramentas.
+                O site usa o Google Tag Manager, carregado em todas as visitas, para acionar essas ferramentas. Ele recebe a sua escolha pelo modo de consentimento do Google, que começa negado: o Google Analytics e o Microsoft Clarity só são acionados depois que você aceita os cookies analíticos. Antes disso, ou se você recusar, nenhum dado de navegação é enviado a essas duas ferramentas.
               </p>
               <p>
-                Você pode mudar de ideia quando quiser no botão "Cookies", no rodapé do site. Ao retirar o aceite, a página é recarregada e a coleta para. Também é possível excluir os cookies nas configurações de privacidade do seu navegador (como Chrome, Firefox, Safari ou Edge).
+                A sua escolha vale por 12 meses. Depois desse prazo, o aviso pergunta de novo. Você pode mudar de ideia quando quiser no botão "Cookies", no rodapé do site. Ao retirar o aceite, a página é recarregada e a coleta para. Também é possível excluir os cookies nas configurações de privacidade do seu navegador (como Chrome, Firefox, Safari ou Edge).
               </p>
             </section>
 
@@ -88,7 +88,7 @@ export function PrivacyPage({ setRoute }) {
                 Não vendemos ou alugamos dados coletados. As informações agregadas de tráfego são processadas pelo Google (Analytics) e pela Microsoft (Clarity) sob suas respectivas políticas de conformidade com a LGPD e GDPR.
               </p>
               <p>
-                As fontes do site são carregadas do Google Fonts em todas as visitas, mesmo sem o aceite de cookies. Para entregá-las, o Google recebe dados técnicos da conexão, como o endereço IP e o navegador.
+                As fontes do site (Google Fonts) e o Google Tag Manager são carregados em todas as visitas, mesmo sem o aceite de cookies. Para entregá-los, o Google recebe dados técnicos da conexão, como o endereço IP e o navegador.
               </p>
               <p>
                 O tradutor de Libras só é carregado quando você o ativa no painel de acessibilidade. Nesse caso, o VLibras, serviço do governo federal, recebe o texto que você escolher traduzir.
