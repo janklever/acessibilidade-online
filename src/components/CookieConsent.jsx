@@ -88,8 +88,8 @@ export function CookieConsent() {
     if (window.dataLayer) {
       window.dataLayer.push({
         event: 'cookie_consent_updated',
-        consent_analytics: updatedConsent.analytics,
-        consent_marketing: updatedConsent.marketing
+        consent_analytics: updatedConsent.analytics ? 'granted' : 'denied',
+        consent_marketing: updatedConsent.marketing ? 'granted' : 'denied'
       });
     }
 
